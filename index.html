@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#A50D3B">
+<title>Gara Designs – Children's Dresses & Custom Stitching</title>
+<meta name="description" content="Customized children's dresses, traditional wear and custom stitching by Gara Designs.">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#A50D3B;--blush:#FCEEF2;--ink:#2B1F23;--line:#E3C9D1;--ease:cubic-bezier(.22,1,.36,1);color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;background:var(--pink)}
+body{font:400 16px/1.65 Poppins,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.2}
+h1{font-size:clamp(2.1rem,5vw,3.3rem)}
+h2{font-size:clamp(1.5rem,3vw,2.1rem);color:var(--pink);text-align:center;margin-bottom:.4rem}
+a{color:var(--pink)}
+.wrap{max-width:1100px;margin:auto;padding:0 22px;position:relative}
+section{padding:64px 0;position:relative;overflow:hidden}
+.sub{text-align:center;opacity:.7;margin-bottom:30px}
+.btn{display:inline-block;background:var(--pink);color:#fff;border:2px solid var(--pink);padding:10px 24px;border-radius:999px;text-decoration:none;cursor:pointer;font:inherit;font-size:.95rem;transition:background .35s,color .35s,transform .45s var(--ease)}
+.btn:hover,.btn:focus-visible{background:#7f0a2d;transform:translateY(-2px)}
+.btn.out{background:#fff;color:var(--pink)}.btn.out:hover{background:var(--blush)}
+.btn.sm{padding:7px 14px;font-size:.85rem;width:100%;text-align:center}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+/* nav */
+header{position:sticky;top:0;background:var(--pink);z-index:20;border-bottom:2px solid #7f0a2d}
+nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+nav img{height:54px;width:54px;object-fit:contain;border-radius:50%;background:#fff}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand span{font-family:Lora,Georgia,serif;font-weight:600;font-size:1.3rem;color:#fff;letter-spacing:.4px;white-space:nowrap}
+@media(max-width:480px){.brand span{font-size:1.05rem}}
+.links{display:flex;gap:28px;list-style:none;padding:0}
+.links a{text-decoration:none;color:#fff;font-size:.95rem;transition:color .3s}
+.links a:hover,.links a.on{color:var(--blush)}
+#menu{display:none;background:none;border:0;font-size:1.7rem;color:#fff;cursor:pointer}
+@media(max-width:760px){#menu{display:block}
+.links{position:absolute;top:70px;left:0;right:0;background:#fff;flex-direction:column;padding:18px 22px;gap:14px;border-bottom:1px solid var(--blush);transform:translateY(-10px);opacity:0;visibility:hidden;transition:transform .45s var(--ease),opacity .45s,visibility .45s}
+.links.open{transform:none;opacity:1;visibility:visible}
+.links a{color:var(--pink)}
+.links a:hover,.links a.on{color:#7f0a2d}}
+
+/* pages + motion */
+.page{display:none}
+.page.on{display:block;animation:pagein .8s var(--ease)}
+@keyframes pagein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.rv{opacity:0}
+.rv.in{opacity:1;animation:up 1.1s var(--ease) backwards}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+/* hero */
+.herobg{background:linear-gradient(100deg,#fff 50%,var(--blush));padding:0}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding-top:48px;padding-bottom:64px}
+.hero .pic,.hero .ph{max-height:520px}
+.hero p{margin:14px 0 26px;max-width:46ch}
+.hero .btn{margin:0 10px 10px 0}
+.eyebrow{color:var(--pink);font-size:.95rem}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+
+/* images */
+.pic,.ph{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;background:var(--blush);display:block}
+img.pic{opacity:0;transform:scale(1.05);transition:opacity 1.6s ease,transform 2.2s var(--ease)}
+img.pic.loaded{opacity:1;transform:none}
+.ph{display:grid;place-items:center;color:var(--pink);font-size:.8rem;text-align:center;padding:8px}
+.wide{aspect-ratio:4/3}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px}
+.card{background:#fff;border:1px solid #f3dce3;border-radius:16px;padding:10px;transition:transform .5s var(--ease),box-shadow .5s;display:flex;flex-direction:column;gap:6px}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(165,13,59,.09)}
+.card h3{font-size:1.05rem;margin-top:4px}.card small{opacity:.65}.card .pr{color:var(--pink);font-size:.85rem}
+.blush{background:var(--blush)}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.svc div{background:#fff;border-radius:14px;padding:22px 18px;text-align:center;font-size:.92rem}
+.svc b{display:block;color:var(--pink);font-family:Lora,serif;font-size:1.05rem;margin-bottom:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.about3{grid-template-columns:1fr 1fr .8fr}
+@media(max-width:900px){.about3{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.two,.about3{grid-template-columns:1fr}}
+.band{background:var(--blush);border-radius:20px;padding:34px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.gal .ph,.gal .pic{aspect-ratio:1}
+.filters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:28px}
+.filters button{border:1px solid var(--pink);background:#fff;color:var(--pink);padding:7px 18px;border-radius:999px;cursor:pointer;font:inherit;font-size:.9rem;transition:background .3s,color .3s}
+.filters button[aria-pressed=true]{background:var(--pink);color:#fff}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;text-align:center}
+.vals div{background:var(--blush);border-radius:14px;padding:18px 10px;font-size:.9rem}
+.vals b{display:block;color:var(--pink);font-family:Lora,serif}
+.cta2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:700px){.cta2{grid-template-columns:1fr}}
+.cta2 .card{align-items:flex-start;padding:22px;background:var(--blush);border-color:var(--blush)}
+
+/* form */
+form{display:grid;gap:14px;background:#fff;border:1px solid #f3dce3;border-radius:16px;padding:24px}
+label{font-size:.9rem;display:grid;gap:4px}
+input,select,textarea{font:inherit;padding:10px 12px;border:1px solid #dccdd2;border-radius:10px;width:100%;transition:border-color .3s,box-shadow .3s}
+input:focus,select:focus,textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px var(--blush);outline:0}
+.note{font-size:.85rem;opacity:.75}
+
+/* decorations */
+.deco{position:absolute;pointer-events:none;color:var(--line);fill:none;stroke:currentColor;stroke-width:.9;stroke-linecap:round;stroke-linejoin:round;opacity:0;animation:decoin 2.4s ease .5s forwards}
+.deco .f{fill:currentColor}
+@keyframes decoin{to{opacity:.8}}
+/* real peacock sketch (images/peacock.png): white background blends away */
+.pk{pointer-events:none;mix-blend-mode:multiply;opacity:0;animation:decoin 2.4s ease .5s forwards;height:auto}
+.pk.abs{position:absolute}
+.flip{transform:scaleX(-1)}
+@media(max-width:900px){.deco,.pk.abs{display:none}}
+@media(max-width:1200px){.pk.hero-pk{display:none}}
+
+footer{background:var(--pink);color:#fff;padding:34px 0;position:relative;overflow:hidden}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;padding-right:130px}
+footer a{color:#fff;margin-right:16px;text-decoration:none}footer a:hover{text-decoration:underline}
+footer img{height:52px;width:52px;background:#fff;border-radius:50%;object-fit:contain}
+footer .brand span{color:#fff}
+footer .deco{color:#fff;right:10px;bottom:0;width:110px}
+.wa{position:fixed;right:16px;bottom:16px;z-index:30;width:54px;height:54px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;text-decoration:none;font-size:.75rem;box-shadow:0 3px 10px rgba(0,0,0,.2);transition:transform .4s var(--ease)}
+.wa:hover{transform:scale(1.08)}
+@media(max-width:760px){footer .wrap{padding-right:22px}}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .rv,img.pic{opacity:1!important;transform:none!important}.deco,.pk{opacity:.85!important}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><nav aria-label="Main">
+ <a href="#home" aria-label="Gara Designs home" class="brand"><img src="logo.png" alt="Gara Designs logo"><span>GARA DESIGNS</span></a>
+ <button id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+ <ul class="links" id="links">
+  <li><a href="#home">Home</a></li><li><a href="#designs">Our Designs</a></li>
+  <li><a href="#about">About Us</a></li><li><a href="#contact">Contact</a></li>
+ </ul></nav></div></header>
+
+<main>
+<!-- HOME -->
+<div class="page" id="home">
+ <section class="herobg">
+  <svg class="deco" data-d="branch" viewBox="0 0 260 310" style="right:6px;top:6px;width:150px" aria-hidden="true"></svg>
+  <img class="pk abs hero-pk" src="peacock.png" alt="" aria-hidden="true" onerror="this.remove()" style="left:max(8px,calc(50% - 700px));bottom:6px;width:150px">
+  <div class="wrap hero">
+   <div><p class="eyebrow">Welcome to Gara Designs</p>
+    <h1>Beautiful Dresses, <span style="color:var(--pink)">Stitched with Love</span></h1>
+    <p>Customized children's dresses, traditional wear and careful stitching, made to your child's size and style.</p>
+    <a class="btn" href="#designs">Explore Our Designs</a><a class="btn out" href="#contact">Custom Order</a></div>
+   <img class="pic" src="images/hero.jpg" alt="Child wearing a Gara Designs dress" data-ph="images/hero.jpg">
+  </div>
+ </section>
+
+ <section><div class="wrap"><h2>Featured Designs</h2><p class="sub">Handpicked styles for your little stars</p>
+  <div class="grid" id="featured"></div>
+  <p style="text-align:center;margin-top:28px"><a class="btn out" href="#designs">View All Designs</a></p></div></section>
+
+ <section class="blush"><div class="wrap"><h2>What We Do</h2><p class="sub">Clothing and stitching, made with care</p>
+  <div class="svc">
+   <div><b>Customized Children's Dresses</b>Designed around your child's size and occasion.</div>
+   <div><b>Traditional &amp; Occasion Wear</b>Festive and party outfits.</div>
+   <div><b>Custom Stitching</b>Made-to-measure stitching.</div>
+   <div><b>Boutique &amp; Shop Orders</b>Stitching for boutiques and shops.</div>
+  </div></div></section>
+
+ <section><div class="wrap two">
+  <div><h2 style="text-align:left">Made Just for Your Little One</h2><br>
+   <p>Share your idea, colours and measurements, and we'll plan a dress made just for them.</p><br>
+   <a class="btn" id="customWa" href="#" target="_blank" rel="noopener">Discuss Your Design</a></div>
+  <img class="pic wide" src="images/shop.jpg" alt="Custom dress by Gara Designs" data-ph="images/shop.jpg">
+ </div></section>
+
+ <section style="padding-top:0"><div class="wrap"><div class="band two">
+  <div><h2 style="text-align:left">For Boutiques &amp; Clothing Shops</h2><br>
+   <p>We stitch for boutiques and shops. Tell us what you need and we'll discuss it with you.</p><br>
+   <a class="btn" id="shopWa2" href="#" target="_blank" rel="noopener">Contact Us for Shop Orders</a></div>
+  <img class="pic wide" src="images/g2.jpg" alt="Dresses made for boutiques" data-ph="images/g2.jpg">
+ </div></div></section>
+
+ <section class="blush"><div class="wrap"><h2>Our Gallery</h2><p class="sub">A glimpse of our work</p>
+  <div class="gal" id="gallery"></div></div></section>
+
+ <section><div class="wrap cta2">
+  <div class="card"><h3>Follow Us on Instagram</h3><span class="note">See our latest designs and updates.</span><a class="btn igl" href="#" target="_blank" rel="noopener">Visit Instagram</a></div>
+  <div class="card"><h3>Get in Touch</h3><span class="note">Chat with us about custom orders.</span><a class="btn wal" href="#" target="_blank" rel="noopener">WhatsApp Us</a></div>
+ </div></section>
+</div>
+
+<!-- DESIGNS -->
+<div class="page" id="designs"><section><div class="wrap">
+ <h2>Our Designs</h2><p class="sub">Explore our collection of beautiful dresses and custom stitching.</p>
+ <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+ <div class="grid" id="all"></div>
+ <div class="band" style="text-align:center;margin-top:44px"><h3>Can't find what you're looking for?</h3>
+  <p class="note" style="margin:6px 0 16px">Share your idea and we'll create something special for you.</p>
+  <a class="btn wal" href="#" target="_blank" rel="noopener">Discuss Your Custom Design</a></div>
+</div></section></div>
+
+<!-- ABOUT -->
+<div class="page" id="about">
+ <section><svg class="deco" data-d="branch" viewBox="0 0 260 310" style="right:6px;top:6px;width:130px" aria-hidden="true"></svg>
+  <div class="wrap"><h2>About Gara Designs</h2><p class="sub">Clothing and stitching, made with care</p>
+  <div class="two about3">
+   <img class="pic wide" src="images/g1.jpg" alt="Stitching work at Gara Designs" data-ph="images/g1.jpg">
+   <div><h3 style="color:var(--pink);font-size:1.5rem">Our Story</h3><br>
+    <p>Gara Designs creates customized dresses for children, does custom stitching, and works with boutiques and clothing shops on their garment needs.</p><br>
+    <p class="note">✎ Add your own confirmed details here (when you started, who runs it, where you're based). Nothing has been invented.</p><br>
+    <a class="btn" href="#contact">Discuss Your Requirements</a></div>
+   <img class="pk" src="images/peacock.png" alt="" aria-hidden="true" onerror="this.remove()" style="width:100%;max-width:260px;justify-self:center">
+  </div></div></section>
+ <section class="blush"><div class="wrap"><h2>Our Values</h2><p class="sub">&nbsp;</p>
+  <div class="vals"><div><b>Quality</b>in every stitch</div><div><b>Creativity</b>in every design</div><div><b>Care</b>in every detail</div></div></div></section>
+ <section><div class="wrap"><h2>Our Gallery</h2><p class="sub">Moments from our work</p><div class="gal" id="gallery2"></div>
+  <p style="text-align:center;margin-top:34px"><a class="btn" href="#contact">Contact Us</a></p></div></section>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="contact">
+ <section><svg class="deco" data-d="branch" viewBox="0 0 260 310" style="right:6px;top:6px;width:140px" aria-hidden="true"></svg>
+  <div class="wrap two" style="align-items:start">
+  <div><h2 style="text-align:left">Contact Us</h2><p style="margin-bottom:6px">We'd love to hear from you!</p>
+   <p class="note" style="margin-bottom:16px">The form opens WhatsApp with your message ready. Nothing is sent until you press send there.</p>
+  <form id="form">
+   <label>Name<input name="n" required autocomplete="name" placeholder="Your name"></label>
+   <label>Phone number<input name="p" type="tel" required autocomplete="tel" placeholder="Your phone number"></label>
+   <label>Enquiry type<select name="t" required><option value="">Select enquiry type</option><option>Custom dress</option><option>Custom stitching</option><option>Boutique / shop order</option><option>Other</option></select></label>
+   <label>Message<textarea name="m" rows="4" required placeholder="Tell us about your requirements"></textarea></label>
+   <button class="btn" type="submit">Continue on WhatsApp</button>
+  </form></div>
+  <div style="display:grid;gap:14px;margin-top:8px">
+   <div class="card blush"><h3>WhatsApp</h3><span class="note">Quick enquiries and custom orders.</span><a class="btn sm wal" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+   <div class="card blush"><h3>Instagram</h3><span class="note">See our latest designs.</span><a class="btn sm igl" href="#" target="_blank" rel="noopener">Visit Instagram</a></div>
+   <div class="card blush"><h3>Boutique &amp; Shop Orders</h3><span class="note">Bulk and collaboration enquiries.</span><a class="btn sm" id="shopWa" href="#" target="_blank" rel="noopener">Enquire for Shop Orders</a></div>
+  </div></div></section>
+ <section class="blush" style="text-align:center;padding-bottom:70px">
+  <img class="pk abs flip" src="images/peacock.png" alt="" aria-hidden="true" onerror="this.remove()" style="left:max(10px,calc(50% - 560px));bottom:0;width:210px">
+  <div class="wrap"><h2>We're just a message away!</h2><p class="sub" style="margin-bottom:18px">Call, message or follow us. We'd love to connect with you.</p>
+  <a class="btn wal" href="#" target="_blank" rel="noopener">WhatsApp</a> <a class="btn out igl" href="#" target="_blank" rel="noopener">Instagram</a></div></section>
+</div>
+</main>
+
+<footer>
+ <svg class="deco" data-d="branch" viewBox="0 0 260 310" aria-hidden="true"></svg>
+ <div class="wrap"><a href="#home" aria-label="Gara Designs home" class="brand"><img src="logo.png" alt="Gara Designs logo"><span>GARA DESIGNS</span></a>
+  <div><a href="#home">Home</a><a href="#designs">Our Designs</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+  <div><a class="igl" href="#" target="_blank" rel="noopener">Instagram</a><a class="wal" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+  <small>© <span id="yr"></span> Gara Designs</small></div>
+</footer>
+<a class="wa wal" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">Chat</a>
+
+<script>
+// ===== REPLACE THESE =====
+const WA_NUMBER = "910000000000";                      // PLACEHOLDER: country code + number, no + or spaces
+const IG_URL    = "https://www.instagram.com/gara_designers/"; // PLACEHOLDER
+// =========================
+const wa = t => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t)}`;
+const $ = s => document.querySelector(s);
+
+/* ---------- branch line art ---------- */
+const RAD=Math.PI/180, n1=v=>v.toFixed(1);
+function branchArt(){
+ const P=[[10,300],[40,190],[130,150],[245,30]];
+ const bez=t=>{const u=1-t;return [0,1].map(i=>u*u*u*P[0][i]+3*u*u*t*P[1][i]+3*u*t*t*P[2][i]+t*t*t*P[3][i]);};
+ const ang=t=>{const a=bez(t),b=bez(Math.min(1,t+.02));return Math.atan2(b[1]-a[1],b[0]-a[0])/RAD;};
+ const leaf=(x,y,a,z)=>`<path d="M0 0Q${n1(z/2)} ${n1(-z/3)} ${n1(z)} 0Q${n1(z/2)} ${n1(z/3)} 0 0M0 0L${n1(z)} 0" transform="translate(${n1(x)} ${n1(y)}) rotate(${n1(a)})"/>`;
+ let s=`<path d="M${P[0]}C${P[1]} ${P[2]} ${P[3]}"/>`, k=0;
+ for(let t=.12;t<=.98;t+=.08,k++){ const p=bez(t), a=ang(t), sd=k%2?1:-1;
+  s+=leaf(p[0],p[1],a+sd*48,26-t*8); }
+ [.28,.5,.7].forEach((t,i)=>{ const p=bez(t), a=ang(t)+(i%2?58:-58), L=70-i*12, ex=p[0]+Math.cos(a*RAD)*L, ey=p[1]+Math.sin(a*RAD)*L;
+  s+=`<path d="M${n1(p[0])} ${n1(p[1])}Q${n1((p[0]+ex)/2+8)} ${n1((p[1]+ey)/2-8)} ${n1(ex)} ${n1(ey)}"/>`;
+  [.45,.75].forEach(q=>{ const lx=p[0]+(ex-p[0])*q, ly=p[1]+(ey-p[1])*q; s+=leaf(lx,ly,a+40,17)+leaf(lx,ly,a-40,17); });
+  s+=leaf(ex,ey,a,18)+`<circle class="f" cx="${n1(ex)}" cy="${n1(ey)}" r="2.2"/>`; });
+ return s+`<circle class="f" cx="245" cy="30" r="2.5"/>`;
+}
+document.querySelectorAll("[data-d]").forEach(el=>el.innerHTML=branchArt());
+
+/* ---------- data ---------- */
+const cats = ["Kids Dresses","Traditional Wear","Birthday Wear","Party Wear","Custom Stitching"];
+// Edit names/categories to match your real photos. Add "price" only when it is real.
+const D = [
+ ["Design 1","Party Wear"],["Design 2","Traditional Wear"],["Design 3","Birthday Wear"],
+ ["Design 4","Kids Dresses"],["Design 5","Party Wear"],["Design 6","Traditional Wear"],
+ ["Design 7","Birthday Wear"],["Design 8","Custom Stitching"],["Design 9","Kids Dresses"]
+].map((d,i)=>({name:d[0],cat:d[1],img:`images/d${i+1}.jpg`,price:null}));
+
+const img = (src,alt) => `<img class="pic" loading="lazy" src="${src}" alt="${alt}" data-ph="${src}">`;
+const card = d => `<article class="card">${img(d.img,d.name+" – "+d.cat)}<h3>${d.name}</h3><small>${d.cat}</small>
+ <span class="pr">${d.price||"Price on enquiry"}</span>
+ <a class="btn sm" target="_blank" rel="noopener" href="${wa(`Hi Gara Designs, I'm interested in "${d.name}" (${d.cat}). Please share details.`)}">Enquire on WhatsApp</a></article>`;
+
+/* ---------- smooth images + reveal ---------- */
+function fixImgs(){ document.querySelectorAll("img.pic:not([data-done])").forEach(i=>{
+ i.dataset.done=1;
+ const ok=()=>requestAnimationFrame(()=>i.classList.add("loaded"));
+ const swap=()=>{ const d=document.createElement("div"); d.className="ph"+(i.classList.contains("wide")?" wide":""); d.style.cssText=i.style.cssText;
+  d.textContent="Add photo: "+i.dataset.ph; d.setAttribute("role","img"); d.setAttribute("aria-label",i.alt); i.replaceWith(d); };
+ if(i.complete) (i.naturalWidth?ok():swap()); else { i.onload=ok; i.onerror=swap; } }); }
+const io = "IntersectionObserver" in window ? new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.1,rootMargin:"0px 0px -40px 0px"}) : null;
+function reveal(){ if(!io) return; document.querySelectorAll(".page .wrap > *:not(.deco), .card, .gal > *, .svc > *, .vals > *").forEach(el=>{
+ if(el.dataset.rv) return; el.dataset.rv=1; el.classList.add("rv"); io.observe(el); }); }
+
+/* ---------- render ---------- */
+$("#featured").innerHTML = D.slice(0,4).map(card).join("");
+const render = c => { $("#all").innerHTML = D.filter(d=>c==="All"||d.cat===c).map(card).join(""); fixImgs(); reveal(); };
+$("#filters").innerHTML = ["All",...cats].map((c,i)=>`<button aria-pressed="${i==0}" data-c="${c}">${c}</button>`).join("");
+$("#filters").onclick = e => { const b=e.target.closest("button"); if(!b) return;
+ document.querySelectorAll("#filters button").forEach(x=>x.setAttribute("aria-pressed",x===b)); render(b.dataset.c); };
+const gal = [1,2,3,4].map(i=>img(`images/g${i}.jpg`,`Gara Designs work ${i}`)).join("");
+$("#gallery").innerHTML = gal; $("#gallery2").innerHTML = gal;
+render("All");
+
+/* ---------- links ---------- */
+document.querySelectorAll(".wal").forEach(a=>a.href=wa("Hi Gara Designs, I'd like to enquire about an order."));
+document.querySelectorAll(".igl").forEach(a=>a.href=IG_URL);
+$("#customWa").href = wa("Hi Gara Designs, I'd like a custom dress for my child.");
+const shop = wa("Hi Gara Designs, I run a boutique/shop and would like to discuss orders.");
+$("#shopWa").href = shop; $("#shopWa2").href = shop;
+$("#yr").textContent = new Date().getFullYear();
+
+/* form -> WhatsApp (no fake success message) */
+$("#form").onsubmit = e => { e.preventDefault(); const f=new FormData(e.target);
+ window.open(wa(`Hi Gara Designs,\nName: ${f.get("n")}\nPhone: ${f.get("p")}\nEnquiry: ${f.get("t")}\nMessage: ${f.get("m")}`),"_blank","noopener"); };
+
+/* ---------- router + menu ---------- */
+const pages=["home","designs","about","contact"], L=$("#links"), M=$("#menu");
+const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+function route(){ const h=(location.hash||"#home").slice(1); const p=pages.includes(h)?h:"home";
+ document.querySelectorAll(".page").forEach(x=>x.classList.toggle("on",x.id===p));
+ document.querySelectorAll(".links a").forEach(a=>a.classList.toggle("on",a.hash==="#"+p));
+ L.classList.remove("open"); M.setAttribute("aria-expanded","false");
+ window.scrollTo({top:0,behavior:calm?"auto":"smooth"}); fixImgs(); reveal(); }
+addEventListener("hashchange",route); route();
+M.onclick=()=>{ const o=L.classList.toggle("open"); M.setAttribute("aria-expanded",o); };
+</script>
+</body>
+</html>
